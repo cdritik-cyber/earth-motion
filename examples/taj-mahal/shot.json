@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "shot": {
+    "places": [
+      {
+        "name": "Taj Mahal",
+        "lat": 27.17515,
+        "lon": 78.04214,
+        "elevation": 171
+      }
+    ],
+    "move": "fly-orbit",
+    "seconds": 10.0,
+    "fps": 30,
+    "aspect": "9:16",
+    "height": 650.0,
+    "start": 15000000,
+    "turn": 100.0,
+    "tilt": 48,
+    "heading": 0,
+    "approach": 6.0,
+    "hold": 0.5
+  },
+  "color": "FF6045"
+}
