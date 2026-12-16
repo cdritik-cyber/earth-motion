@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.jpg binary
+*.gif binary
+*.png binary
+*.esp linguist-generated=true
+*.kml linguist-generated=true
