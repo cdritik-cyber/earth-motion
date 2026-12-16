@@ -1,0 +1,5 @@
+# Only for local Natural Earth videos. Studio project generation uses Python alone.
+numpy>=1.26,<3
+opencv-python-headless>=4.9,<6
+Pillow>=10.1,<14
+imageio-ffmpeg>=0.5,<1
