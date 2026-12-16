@@ -1,0 +1,4 @@
+interface:
+  display_name: "EarthMotion"
+  short_description: "Create and render Google Earth Studio camera moves"
+  default_prompt: "Use $earth-motion to fly from space to the Taj Mahal and orbit for 10 seconds in portrait."
