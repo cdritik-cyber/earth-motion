@@ -74,19 +74,21 @@ def build_project(shot, name):
         leaf("buildingsEnabled"),
     )
     w, h = FORMATS[shot.aspect]
+    # Studio renders both endpoints. A 300-frame shot runs from 0 through 299.
+    last_frame = shot.frames - 1
     return {
         "modelVersion": 17,
         "settings": dict(
             name=name,
             frameRate=shot.fps,
-            duration=shot.frames,
+            duration=last_frame,
             dimensions=dict(width=w, height=h),
             timeFormat="frames",
         ),
-        "playbackManager": {"range": {"start": 0, "end": shot.frames}},
+        "playbackManager": {"range": {"start": 0, "end": last_frame}},
         "scenes": [
             dict(
-                duration=shot.frames,
+                duration=last_frame,
                 attributes=[camera, world],
                 animationModel=dict(roving=False, logarithmic=False, groupedPosition=True),
                 cameraExport=dict(logarithmic=False, modelVersion=2),
