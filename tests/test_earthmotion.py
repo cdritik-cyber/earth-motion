@@ -52,11 +52,11 @@ class CameraTests(unittest.TestCase):
             places = [self.a, self.b] if move == "route" else [self.a]
             shot = Shot(places, move, seconds=6, fps=24, aspect="9:16", hold=0.5)
             doc = build_project(shot, move)
-            self.assertEqual(doc["settings"]["duration"], 144)
+            self.assertEqual(doc["settings"]["duration"], 143)
             self.assertEqual(doc["settings"]["dimensions"], dict(width=1080, height=1920))
-            self.assertEqual(doc["playbackManager"]["range"]["end"], 144)
+            self.assertEqual(doc["playbackManager"]["range"], {"start": 0, "end": 143})
             scene = doc["scenes"][0]
-            self.assertEqual(scene["duration"], 144)
+            self.assertEqual(scene["duration"], 143)
             camera = scene["attributes"][0]["attributes"]
             tracks = camera[0]["attributes"] + camera[2]["attributes"][:2]
             self.assertEqual(len(tracks), 5)
@@ -70,6 +70,16 @@ class CameraTests(unittest.TestCase):
             self.assertAlmostEqual(
                 tracks[2]["keyframes"][-1]["value"] / 1.5356706349899208e-8, shot.sample(1)[2]
             )
+
+    def test_inclusive_studio_render_range(self):
+        for fps in (24, 25, 30, 50, 60):
+            for seconds in (1, 3.75, 10, 120):
+                shot = Shot([self.a], seconds=seconds, fps=fps)
+                doc = build_project(shot, "timing")
+                interval = doc["playbackManager"]["range"]
+                self.assertEqual(interval["end"] - interval["start"] + 1, round(seconds * fps))
+                self.assertEqual(doc["settings"]["duration"], interval["end"])
+                self.assertEqual(doc["scenes"][0]["duration"], interval["end"])
 
     def test_short_route_across_date_line(self):
         east = Place("E", 12, 179)
@@ -159,7 +169,10 @@ class CameraTests(unittest.TestCase):
             # Transcendental functions can differ slightly between OS math libraries.
             self.assertEqual(fresh["settings"], saved["settings"])
             for doc in (fresh, saved):
-                self.assertEqual(doc["scenes"][0]["duration"], shot.frames)
+                self.assertEqual(doc["scenes"][0]["duration"] + 1, shot.frames)
+                self.assertEqual(
+                    doc["playbackManager"]["range"], {"start": 0, "end": shot.frames - 1}
+                )
 
             def camera_keys(doc):
                 return doc["scenes"][0]["attributes"][0]["attributes"][0]["attributes"]
