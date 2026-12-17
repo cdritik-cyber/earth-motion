@@ -1,10 +1,14 @@
 # EarthMotion
 
-**Describe a camera move in Claude Code or Codex. Get a map animation you can edit.**
+**Turn a prompt into an editable Google Earth Studio camera move or an offline globe MP4 with Claude Code or Codex.**
 
-> Fly from space to the Taj Mahal in six seconds. Ease into a 100° clockwise orbit and hold the last frame for half a second. Make it a ten-second vertical clip.
+[**Download EarthMotion (ZIP)**](https://github.com/cdritik-cyber/earth-motion/archive/refs/heads/main.zip) · [Install the skill](#install) · [Recreate the animation below](#render-a-local-mp4)
 
-EarthMotion builds a Google Earth Studio project with the camera and timing set up. For a travel route with an animated line, it can also render an illustrated globe MP4 on your computer.
+**Try it before installing.** Unzip the download and [import the Taj Mahal project](#render-in-chrome) in Google Earth Studio to preview a 10-second vertical shot.
+
+**Example prompt**
+
+> Render a six-second local globe MP4 from New York to London at 24 fps. Draw a coral route as the camera moves and keep both city names visible.
 
 <p align="center"><img src="docs/atlantic.gif" width="720" alt="A red route draws across the Atlantic from New York to London on a rotating globe"></p>
 
