@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "shot": {
+    "places": [
+      {
+        "name": "New York",
+        "lat": 40.7128,
+        "lon": -74.006,
+        "elevation": 10
+      },
+      {
+        "name": "London",
+        "lat": 51.5074,
+        "lon": -0.1278,
+        "elevation": 15
+      }
+    ],
+    "move": "route",
+    "seconds": 6.0,
+    "fps": 24,
+    "aspect": "16:9",
+    "height": 5000,
+    "start": 15000000,
+    "turn": 90,
+    "tilt": 48,
+    "heading": 0,
+    "approach": null,
+    "hold": 0.5
+  },
+  "color": "FF5846"
+}
