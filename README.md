@@ -20,13 +20,15 @@ EarthMotion builds a Google Earth Studio project with the camera and timing set 
 | A moving route, location labels and a finished MP4 | A local globe animation | An H.264 video with Natural Earth geography, rendered offline |
 | An MP4 from exported Earth Studio images | Encode my frame folder | An H.264 video checked against the requested shot |
 
-**What is automatic?** The skill plans the shot and runs the generator. Local map videos render entirely on your machine. Earth Studio footage requires [access to Google Earth Studio](https://www.google.com/earth/studio/faq/) in Chrome. An agent with browser control can assist with import and rendering. You handle account sign-in, and you may need to click Render yourself. The Studio file format is unofficial. Live import and cloud rendering still need verification in a signed-in account.
+**What is automatic?** The skill plans the shot and runs the generator. Local map videos render entirely on your machine. For Google Earth footage, sign in to [Earth Studio](https://earth.google.com/studio/) in Chrome. With browser control, your agent can import the project, submit a render, download the MP4 and check it. Without browser control, follow the [manual steps](#render-in-chrome). The project format is unofficial and can change.
+
+**Tested in Earth Studio** · The [Taj Mahal example](examples/taj-mahal) was imported in Chrome and rendered using Google's cloud renderer. The downloaded H.264 video measured 1080 × 1920, 30 fps and 300 frames for exactly 10 seconds.
 
 ## Install
 
 You need Python 3.10 or newer and a local installation of [Claude Code](https://code.claude.com/docs/en/skills) or [Codex](https://developers.openai.com/codex/skills/).
 
-1. Choose **Code → Download ZIP** on GitHub and unzip it. Open the folder containing `install.py`.
+1. [Download the ZIP](https://github.com/cdritik-cyber/earth-motion/archive/refs/heads/main.zip) and unzip it. Open the folder containing `install.py`.
 2. Open a terminal in that folder and run one command.
 
    | Install for | Command |
@@ -49,7 +51,7 @@ Use `/earth-motion` in Claude Code or `$earth-motion` in Codex. Then describe th
 
 **Vertical short**
 
-> Make a 10-second 9:16 Google Earth Studio project. Start in space, drop toward the Taj Mahal for six seconds, orbit clockwise, then pause. Give me the editable project.
+> Make a 10-second 9:16 Google Earth Studio clip. Start in space, drop toward the Taj Mahal for six seconds, orbit clockwise, then pause. Render it in Chrome and give me the MP4 and the editable project.
 
 **Documentary route**
 
@@ -66,9 +68,10 @@ The skill bundles common places and can use coordinates anywhere. It can search 
 Try the [Taj Mahal project](examples/taj-mahal/camera.esp) straight from the extracted folder. You can do this before installing anything.
 
 1. Open [Earth Studio](https://earth.google.com/studio/) in desktop Chrome and sign in.
-2. Drag `camera.esp` into the page or choose **File → Import**. Preview the first, middle and last frames.
+2. Use the arrow beside **Open project → Import .esp file**. In the editor, use **File → Import → Earth Studio Project**. Choose `examples/taj-mahal/camera.esp` and preview the first, middle and last frames.
 3. For pins and a static route, import `overlay.kml` separately as an overlay. Skip this for clean footage.
-4. Select **Render → Video (.mp4) → Submit** if available. Download the completed video from **Animation → Cloud Renders**.
+4. Select **Render → Video (.mp4)** if available. Check the frame range. Studio includes both endpoints, so the example runs from 0 through 299. Leave the credits visible and click **Submit**.
+5. Download the completed video from **Animation → Cloud Renders**. Ask the agent to verify it, or use the [verification command](docs/commands.md#finish-a-studio-render).
 
 Google describes [cloud rendering](https://earth.google.com/studio/docs/making-animations/cloud-rendering/) as experimental. If you prefer [local rendering](https://earth.google.com/studio/docs/making-animations/rendering/), keep the tab focused, export JPEG frames and give the folder to your agent for encoding. The [rendering guide](skills/earth-motion/references/studio.md) explains verification and recovery.
 
